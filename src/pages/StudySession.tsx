@@ -130,13 +130,14 @@ export function StudySession() {
           <ProgressBar progress={progress} color="#8b5cf6" />
         </div>
         <div className="flex items-center gap-2">
-          {currentIndex > 0 && (
+          {currentIndex > 0 && cardHistory.length > 0 && (
             <button
               onClick={handleUndo}
-              className="text-content-subtle hover:text-violet-500 transition p-1"
-              aria-label="Undo"
+              className="flex items-center gap-1.5 text-content-subtle hover:text-violet-500 transition px-2 py-1 bg-surface-card border border-outline-subtle rounded-md shadow-sm"
+              aria-label="Previous Card"
             >
-              <Undo2 size={20} />
+              <Undo2 size={16} />
+              <span className="text-xs font-bold">Previous</span>
             </button>
           )}
           <span className="text-sm font-bold text-content-subtle min-w-[36px] text-right">
