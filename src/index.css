@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface-base: var(--surface-base);
+  --color-surface-card: var(--surface-card);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-content-main: var(--content-main);
+  --color-content-muted: var(--content-muted);
+  --color-content-subtle: var(--content-subtle);
+
+  --color-outline-subtle: var(--outline-subtle);
+  --color-outline-strong: var(--outline-strong);
+
+  --color-overlay-base: var(--overlay-base);
+  --color-overlay-strong: var(--overlay-strong);
+  --color-overlay-heavy: var(--overlay-heavy);
+  
+  --shadow-creamy: 0 10px 40px -10px rgba(184, 178, 168, 0.3), 0 4px 10px -4px rgba(184, 178, 168, 0.2);
+  --shadow-dark: 0 10px 40px -10px rgba(0, 0, 0, 0.5), 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+}
+
+:root {
+  /* Creamy Light Mode */
+  --surface-base: #FBF9F6;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F2EFE9;
+
+  --content-main: #2A2825;
+  --content-muted: #5C5852;
+  --content-subtle: #8A857D;
+
+  --outline-subtle: rgba(138, 133, 125, 0.12);
+  --outline-strong: rgba(138, 133, 125, 0.25);
+
+  --overlay-base: rgba(184, 178, 168, 0.1);
+  --overlay-strong: rgba(184, 178, 168, 0.2);
+  --overlay-heavy: rgba(184, 178, 168, 0.3);
+}
+
+.dark {
+  /* Dark Mode */
+  --surface-base: #0B0A0F;
+  --surface-card: #15141A;
+  --surface-muted: #1E1D26;
+
+  --content-main: #FFFFFF;
+  --content-muted: #E2E8F0;
+  --content-subtle: #94A3B8;
+
+  --outline-subtle: rgba(255, 255, 255, 0.05);
+  --outline-strong: rgba(255, 255, 255, 0.10);
+
+  --overlay-base: rgba(255, 255, 255, 0.04);
+  --overlay-strong: rgba(255, 255, 255, 0.08);
+  --overlay-heavy: rgba(255, 255, 255, 0.15);
+}
+
+body * {
+  /* Smooth theme transitions */
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Base override for immediate elements to avoid glitchy rendering */
+.no-transition * {
+  transition: none !important;
+}
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-creamy);
+  }
+  .dark .shadow-soft {
+    box-shadow: var(--shadow-dark);
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
